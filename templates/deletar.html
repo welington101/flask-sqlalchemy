@@ -1,0 +1,13 @@
+@mensagens_pb.route("/mensagem/<int:id>/excluir", methods=["GET", "POST"])
+def excluir(id):
+    if not session.get("logado"):
+        return redirect(url_for("auth.login"))
+
+    msg = Mensagem.query.get_or_404(id)
+
+    if request.method == "POST":
+        db.session.delete(msg)
+        db.session.commit()
+        return redirect(url_for("mensagens.listar_mensagens"))
+
+    return render_template("deletar.html", mensagem=msg)

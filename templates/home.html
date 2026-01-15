@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1 class="mb-4 text-center">Painel Principal</h1>
+
+<div class="row g-4">
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body text-center">
+        <h5 class="card-title">Login</h5>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary w-100">Acessar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body text-center">
+        <h5 class="card-title">Mensagens</h5>
+        <a href="{{ url_for('mensagens.listar_mensagens') }}" class="btn btn-success w-100">
+          Gerenciar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow">
+      <div class="card-body text-center">
+        <h5 class="card-title">Cotação do Dólar</h5>
+        <a href="{{ url_for('main.index') }}" class="btn btn-warning w-100">
+          Ver cotação
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Nova Mensagem{% endblock %}
+
+{% block content %}
+<h3 class="mb-3">Nova Mensagem</h3>
+
+<div class="card shadow">
+  <div class="card-body">
+    <form method="post">
+      <input
+        class="form-control mb-2"
+        name="nome"
+        placeholder="Nome"
+        required
+      >
+
+      <input
+        class="form-control mb-2"
+        name="email"
+        placeholder="Email"
+        required
+      >
+
+      <textarea
+        class="form-control mb-3"
+        name="mensagem"
+        placeholder="Mensagem"
+        rows="4"
+        required
+      ></textarea>
+
+      <button class="btn btn-success">Salvar</button>
+      <a href="{{ url_for('mensagens.listar_mensagens') }}"
+         class="btn btn-secondary">
+         Voltar
+      </a>
+    </form>
+  </div>
+</div>
+{% endblock %}

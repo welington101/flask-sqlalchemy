@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Dólar{% endblock %}
+
+{% block content %}
+<h2>Cotação do Dólar</h2>
+
+<div class="card shadow mt-3">
+  <div class="card-body">
+    <p><strong>Moeda:</strong> <span id="nome"></span></p>
+    <p><strong>Valor atual:</strong> R$ <span id="valor"></span></p>
+    <p><strong>Máxima:</strong> R$ <span id="max"></span></p>
+    <p><strong>Mínima:</strong> R$ <span id="min"></span></p>
+  </div>
+</div>
+
+<script>
+fetch("{{ url_for('main.dolar') }}")
+  .then(res => res.json())
+  .then(data => {
+    const dolar = data.USDBRL
+    document.getElementById("nome").innerText = dolar.name
+    document.getElementById("valor").innerText = Number(dolar.bid).toFixed(2)
+    document.getElementById("max").innerText = Number(dolar.high).toFixed(2)
+    document.getElementById("min").innerText = Number(dolar.low).toFixed(2)
+  })
+</script>
+{% endblock %}
