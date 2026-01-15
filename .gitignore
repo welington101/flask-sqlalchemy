@@ -1,0 +1,17 @@
+# Ambiente virtual
+venv/
+.env
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Flask
+instance/
+
+# Banco de dados
+*.db
+
+# IDE
+.vscode/
+.idea/
